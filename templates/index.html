@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Produktivitas Tanaman</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card p-4 shadow-lg">
+
+            <h2 class="text-center mb-4">🌾 Prediksi Produktivitas Tanaman</h2>
+
+            <form action="/predict" method="post">
+                <div class="row">
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="N" class="form-control" placeholder="Nitrogen">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="P" class="form-control" placeholder="Phosphorus">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="K" class="form-control" placeholder="Kalium">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Soil_pH" class="form-control" placeholder="Soil pH">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Soil_Moisture" class="form-control"
+                            placeholder="Soil Moisture">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Organic_Carbon" class="form-control"
+                            placeholder="Organic Carbon">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Temperature" class="form-control"
+                            placeholder="Temperature">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Humidity" class="form-control" placeholder="Humidity">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Rainfall" class="form-control" placeholder="Rainfall">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Sunlight_Hours" class="form-control"
+                            placeholder="Sunlight Hours">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Wind_Speed" class="form-control" placeholder="Wind Speed">
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <input type="number" step="any" name="Altitude" class="form-control" placeholder="Altitude">
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <input type="number" step="any" name="Fertilizer_Used" class="form-control"
+                            placeholder="Fertilizer Used">
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <input type="number" step="any" name="Pesticide_Used" class="form-control"
+                            placeholder="Pesticide Used">
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-success">
+                        🔍 Prediksi
+                    </button>
+                </div>
+            </form>
+
+            <!-- HASIL -->
+            {% if prediction %}
+            <div class="alert alert-info text-center mt-4">
+                <h4>Hasil Prediksi:</h4>
+                <h2>{{ prediction }} ton/hektar</h2>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+
+</html>
